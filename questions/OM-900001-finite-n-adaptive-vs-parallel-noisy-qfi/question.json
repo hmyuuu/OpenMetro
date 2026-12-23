@@ -1,0 +1,91 @@
+{
+  "id": "OM-900001",
+  "slug": "finite-n-adaptive-vs-parallel-noisy-qfi",
+  "title": "Tight finite-N quantum comb QFI bounds vs. adaptive control advantage under noisy phase estimation",
+  "domain": "noisy-qfi",
+  "profile": "witness",
+  "status": "proposed",
+  "priority": 1,
+  "origin": {
+    "legacy_id": null,
+    "collection": "OpenMetro literature seed",
+    "source": "literature:escher2011-demkowicz2012-kurdzialek2023",
+    "literature": "open"
+  },
+  "poser": {
+    "agent": "literature-curator",
+    "family": "google",
+    "session": "seed-openmetro-2026-12-23"
+  },
+  "statement": "Kurdzialek et al. (PRL 2023) proved that adaptive sequential strategies and parallel entangled strategies are asymptotically equivalent in the N -> infinity limit for noisy single-parameter quantum metrology. However, at finite channel uses N in {2, 4, 6, 8} under amplitude-damping noise (gamma in {0.1, 0.25, 0.5}) and depolarizing noise (p in {0.05, 0.15, 0.3}) combined with phase rotation exp(-i theta sigma_z / 2), adaptive intermediate unitaries (with ancilla) can strictly outperform parallel schemes. Compute certified finite-N SDP upper bounds (quantum comb / Kraus gauge dual) and explicit probe + intermediate unitary control protocols maximizing the tightness ratio F_Q^ach(N) / F_Q^UB(N) and certifying the exact finite-N adaptive-over-parallel advantage.",
+  "next_step": "Implement exact Kraus-gauge / quantum-comb SDP dual bounds and explicit adaptive control circuits for N = 2, 4, 6 under amplitude damping.",
+  "open_part": "Exact tightness ratio F_Q^ach(N) / F_Q^UB(N) and certified adaptive-vs-parallel QFI gap at N = 4, 6, 8.",
+  "known": [
+    {
+      "instance": "Asymptotic N -> inf, amplitude damping (gamma > 0)",
+      "lower": "N * 4(1 - gamma)/gamma",
+      "upper": "N * 4(1 - gamma)/gamma",
+      "status": "asymptotically tight (Demkowicz-Dobrzanski et al. 2012; Kurdzialek et al. 2023)",
+      "source": "arXiv:2212.08106"
+    },
+    {
+      "instance": "Finite N in {2, 4, 6, 8}, amplitude damping + depolarizing",
+      "lower": "explicit adaptive circuit QFI",
+      "upper": "quantum comb SDP bound",
+      "status": "open exact finite-N gap & minimal ancilla dimension",
+      "source": "arXiv:2212.08106"
+    }
+  ],
+  "answer_type": "explicit probe state + intermediate unitaries + SDP dual certificate matrices (JSON)",
+  "acceptance": {
+    "checker": "checker/check.py",
+    "rule": "Checker independently simulates the noisy channel sequence with the submitted probe and unitary controls, computes the exact SLD Quantum Fisher Information F_Q^ach(N) via eigendecomposition of rho_theta, and verifies dual feasibility (PSD constraints) of the submitted Kraus-gauge / comb upper bound F_Q^UB(N).",
+    "upper_certificate": "Dual-feasible Hermitian gauge / comb SDP matrices certifying F_Q(N) <= F_Q^UB(N).",
+    "lower_certificate": "Explicit normalized probe state and unitary control sequence achieving F_Q^ach(N).",
+    "improvement_threshold": 0.01,
+    "python": "system",
+    "check_minutes": 10,
+    "verifier": "required",
+    "inputs": []
+  },
+  "falsifier": "Non-unitary intermediate controls, invalid density matrix, infeasible SDP dual matrix (minimum eigenvalue < -1e-9), or F_Q^ach(N) > F_Q^UB(N).",
+  "vacuity_check": "Using unentangled single-qubit product probes (SQL scaling) or submitting an uncertified upper bound without dual matrices must fail.",
+  "metric": {
+    "text": "Mean tightness ratio F_Q^ach(N) / F_Q^UB(N) across the benchmark grid (N in {2, 4, 6}, gamma in {0.1, 0.25, 0.5}); closer to 1.0 (larger) is better.",
+    "name": "qfi_tightness_ratio",
+    "direction": "max",
+    "unit": "ratio"
+  },
+  "milestones": {
+    "L1": "Exact verified adaptive protocol and dual SDP bound for N=2, 4 beating parallel GHZ probes under amplitude damping.",
+    "L2": "Tightness ratio >= 0.95 across N in {2, 4, 6} and certified strict adaptive-over-parallel advantage for N=4.",
+    "L3": "Tightness ratio >= 0.99 across N in {2, 4, 6, 8} for both amplitude damping and depolarizing noise with minimal ancilla count.",
+    "L4": "Machine-verified analytic/dual-SDP family proving exact finite-N optimal scaling and minimal ancilla dimension."
+  },
+  "budget": {
+    "class": "M",
+    "ram_gib": 4,
+    "wall_minutes": 90,
+    "colab": false
+  },
+  "hardware": "none",
+  "notes_for_solver": "The dual Kraus-gauge SDP requires only PSD verification of small matrices (dimension 2^(k+1)), enabling independent checking without needing an SDP solver inside check.py.",
+  "related": [
+    "OM-900002"
+  ],
+  "legacy_results": [],
+  "refs": [
+    {
+      "text": "Kurdzialek, Gorecki, Albarelli & Demkowicz-Dobrzanski, Using adaptiveness and causal superpositions against noise in quantum metrology, Phys. Rev. Lett. 131, 090801 (2023), arXiv:2212.08106",
+      "url": "https://arxiv.org/abs/2212.08106"
+    },
+    {
+      "text": "Demkowicz-Dobrzanski, Kolodynski & Guta, The elusive Heisenberg limit in quantum-enhanced metrology, Nature Communications 3, 1063 (2012), arXiv:1201.3940",
+      "url": "https://arxiv.org/abs/1201.3940"
+    },
+    {
+      "text": "Escher, de Matos Filho & Davidovich, General framework for estimating the ultimate precision limit in noisy quantum-enhanced metrology, Nature Physics 7, 406-411 (2011), arXiv:1201.1693",
+      "url": "https://arxiv.org/abs/1201.1693"
+    }
+  ]
+}

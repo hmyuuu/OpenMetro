@@ -1,0 +1,91 @@
+{
+  "id": "OM-900002",
+  "slug": "holevo-vs-nagaoka-hayashi-3d-magnetometry",
+  "title": "Exact Holevo vs. Nagaoka-Hayashi bound gap and optimal separable POVMs for noisy 3D SU(2) magnetometry",
+  "domain": "multiparameter",
+  "profile": "witness",
+  "status": "proposed",
+  "priority": 1,
+  "origin": {
+    "legacy_id": null,
+    "collection": "OpenMetro literature seed",
+    "source": "literature:ragy2016-albarelli2019-conlon2021",
+    "literature": "open"
+  },
+  "poser": {
+    "agent": "literature-curator",
+    "family": "google",
+    "session": "seed-openmetro-2026-12-23"
+  },
+  "statement": "For simultaneous local estimation of all three field components theta = (theta_x, theta_y, theta_z) encoded via U(theta) = exp(-i (theta . sigma) / 2)^{otimes N} followed by isotropic single-qubit depolarizing noise of strength p in {0.05, 0.1, 0.25, 0.5} on N in {2, 3, 4} probe qubits (with optional ancilla), compute exact SDP-certified values of the SLD bound C_SLD, the collective-measurement Holevo Cramer-Rao bound C_H, and the separable-measurement Nagaoka-Hayashi bound C_NH with identity weight matrix W = I_3, and exhibit explicit probe states and rank-1 POVMs saturating (or minimizing the gap to) C_NH.",
+  "next_step": "Compute certified primal/dual SDP certificates for C_SLD, C_H, and C_NH and construct explicit optimal single-copy POVMs for N=2, 3 across p in {0.05, 0.1, 0.25, 0.5}.",
+  "open_part": "Exact finite-N optimal probe + explicit POVM saturation of C_NH (and exact collective advantage C_NH / C_H) for noisy N=3, 4 3D magnetometry.",
+  "known": [
+    {
+      "instance": "Single qubit (N=1) with ancilla, noiseless 3D SU(2)",
+      "lower": "C_SLD = C_H = 3/4 (Bell state)",
+      "upper": "Achievable via Bell measurement",
+      "status": "solved (Ragy et al. 2016)",
+      "source": "arXiv:1608.02634"
+    },
+    {
+      "instance": "Multi-qubit noisy 3D magnetometry (N=2, 3, 4), separable vs collective",
+      "lower": "C_SLD <= C_H <= C_NH (SDP-computable)",
+      "upper": "Explicit POVM classical Fisher information Tr(F_cl^{-1})",
+      "status": "open exact probe-POVM saturation & gap characterization",
+      "source": "arXiv:2008.02612"
+    }
+  ],
+  "answer_type": "probe state + explicit POVM elements + primal/dual SDP certificates for C_H and C_NH (JSON)",
+  "acceptance": {
+    "checker": "checker/check.py",
+    "rule": "Checker verifies POVM completeness (sum_k M_k = I, M_k >= 0), computes the exact classical Fisher information matrix F_cl and Tr(F_cl^{-1}) at theta=0, verifies the SLD bound C_SLD, and verifies primal/dual SDP optimality certificates for C_H and C_NH to <= 1e-7.",
+    "upper_certificate": "Explicit valid probe state + POVM achieving Tr(F_cl^{-1}).",
+    "lower_certificate": "Primal/dual SDP matrices certifying C_H and C_NH.",
+    "improvement_threshold": 0.01,
+    "python": "system",
+    "check_minutes": 10,
+    "verifier": "required",
+    "inputs": []
+  },
+  "falsifier": "Invalid POVM (negative eigenvalue or sum != I), singular classical Fisher matrix, or Tr(F_cl^{-1}) < C_NH - 1e-7.",
+  "vacuity_check": "Submitting a single-axis projective measurement (rank-1 Fisher matrix) or reporting only C_SLD without POVM / C_NH certificates must fail.",
+  "metric": {
+    "text": "Relative gap (Tr(F_cl^{-1}) - C_NH) / C_NH averaged over N in {2, 3}, p in {0.05, 0.1, 0.25, 0.5}; smaller is better (0 = exact saturation).",
+    "name": "nh_saturation_gap",
+    "direction": "min",
+    "unit": "relative_gap"
+  },
+  "milestones": {
+    "L1": "Exact verified C_SLD, C_H, C_NH and valid 3D POVM for N=2 across all four noise levels.",
+    "L2": "Explicit probe + POVM achieving relative gap <= 0.05 to C_NH for N=2 and N=3.",
+    "L3": "Exact saturation (gap <= 1e-4) of C_NH across N in {2, 3, 4} and exact characterization of the C_NH / C_H collective gap.",
+    "L4": "Machine-verified closed-form family of optimal SU(2)-covariant probes and POVMs for general N under isotropic depolarizing noise."
+  },
+  "budget": {
+    "class": "M",
+    "ram_gib": 4,
+    "wall_minutes": 90,
+    "colab": false
+  },
+  "hardware": "none",
+  "notes_for_solver": "Exploit SU(2) symmetry and irreducible spin representations to keep the N=3, 4 Nagaoka-Hayashi SDP tractable under 4 GiB RAM.",
+  "related": [
+    "OM-900001"
+  ],
+  "legacy_results": [],
+  "refs": [
+    {
+      "text": "Conlon, Suzuki, Lam & Assad, Efficient computation of the Nagaoka-Hayashi bound for multi-parameter estimation with separable measurements, npj Quantum Information 7, 110 (2021), arXiv:2008.02612",
+      "url": "https://arxiv.org/abs/2008.02612"
+    },
+    {
+      "text": "Albarelli, Friel & Datta, Evaluating the Holevo Cramer-Rao bound for multi-parameter quantum metrology, Phys. Rev. Lett. 123, 200503 (2019), arXiv:1906.05724",
+      "url": "https://arxiv.org/abs/1906.05724"
+    },
+    {
+      "text": "Ragy, Jarzyna & Demkowicz-Dobrzanski, Compatibility in multiparameter quantum metrology, Phys. Rev. A 94, 052108 (2016), arXiv:1608.02634",
+      "url": "https://arxiv.org/abs/1608.02634"
+    }
+  ]
+}

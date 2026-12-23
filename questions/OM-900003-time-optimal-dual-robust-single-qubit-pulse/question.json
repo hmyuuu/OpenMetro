@@ -1,0 +1,91 @@
+{
+  "id": "OM-900003",
+  "slug": "time-optimal-dual-robust-single-qubit-pulse",
+  "title": "Minimum-time robust single-qubit control pulses cancelling simultaneous amplitude and detuning errors to O(eps^3)",
+  "domain": "control",
+  "profile": "witness",
+  "status": "proposed",
+  "priority": 2,
+  "origin": {
+    "legacy_id": null,
+    "collection": "OpenMetro literature seed",
+    "source": "literature:khaneja2005-low2014-zeng2019",
+    "literature": "open"
+  },
+  "poser": {
+    "agent": "literature-curator",
+    "family": "google",
+    "session": "seed-openmetro-2026-12-23"
+  },
+  "statement": "Consider a single qubit governed by H(t; eps_a, eps_d) = (1/2) (1 + eps_a) Omega(t) (cos phi(t) sigma_x + sin phi(t) sigma_y) + (1/2) eps_d Omega_max sigma_z with bounded Rabi drive 0 <= Omega(t) <= Omega_max (set Omega_max = 1). Find the minimum total pulse duration T* (in units of pi) of a piecewise-constant control waveform implementing the target gate U_tar = R_x(pi/2) with exact gate fidelity 1 - F_avg <= 1e-12 at (0, 0) while simultaneously cancelling all first- and second-order error sensitivities in BOTH amplitude error eps_a and detuning error eps_d, including the mixed cross-term d^2 U / (d eps_a d eps_d) = 0, so that the worst-case infidelity scales as O((eps_a^2 + eps_d^2)^3).",
+  "next_step": "Search piecewise-constant phase-modulated and amplitude-modulated waveforms (GRAPE / Pontryagin shooting) minimizing total duration T while driving all 1st- and 2nd-order error derivatives below 1e-10.",
+  "open_part": "Exact minimum pulse duration T* for simultaneous second-order (O(eps^3) unitary / O(eps^6) infidelity) dual amplitude + detuning robustness of R_x(pi/2).",
+  "known": [
+    {
+      "instance": "First-order dual robustness (CORPSE + BB1 concatenation) for R_x(pi/2)",
+      "lower": "0.5 pi (quantum speed limit without robustness)",
+      "upper": "~7.5-9.5 pi (concatenated composite sequences)",
+      "status": "known non-optimal upper bounds",
+      "source": "arXiv:1307.2211"
+    },
+    {
+      "instance": "Second-order dual amplitude + detuning robustness (including cross-term)",
+      "lower": "open (Pontryagin / geometric curve lower bound)",
+      "upper": "open minimum-time waveform",
+      "status": "open",
+      "source": "arXiv:1307.2211"
+    }
+  ],
+  "answer_type": "piecewise-constant pulse schedule [(dt, Omega, phi), ...] + exact sensitivity verification (JSON)",
+  "acceptance": {
+    "checker": "checker/check.py",
+    "rule": "Checker propagates the exact matrix exponential product for the submitted piecewise-constant segments, verifies 0 <= Omega_k <= 1, dt_k > 0, checks ideal gate infidelity <= 1e-12, and evaluates exact first- and second-order Frechet derivatives in (eps_a, eps_d) plus a 2D verification grid over |eps_a|, |eps_d| <= 0.05.",
+    "upper_certificate": "Explicit piecewise-constant waveform achieving total duration T and all 1st/2nd sensitivity norms <= 1e-9.",
+    "lower_certificate": "Certified geometric / Pontryagin lower bound on T*.",
+    "improvement_threshold": 0.1,
+    "python": "system",
+    "check_minutes": 5,
+    "verifier": "required",
+    "inputs": []
+  },
+  "falsifier": "Rabi amplitude exceeding Omega_max = 1, ideal infidelity > 1e-12, or any 1st/2nd-order derivative in (eps_a, eps_d) exceeding 1e-9.",
+  "vacuity_check": "A bare R_x(pi/2) pulse (T = 0.5 pi, not robust) or a purely amplitude-robust BB1 pulse (fails detuning cancellation) must fail.",
+  "metric": {
+    "text": "Total pulse duration T / pi satisfying ideal infidelity <= 1e-12 and all 1st/2nd-order dual error derivatives <= 1e-9; smaller is better.",
+    "name": "pulse_duration_pi",
+    "direction": "min",
+    "unit": "pi"
+  },
+  "milestones": {
+    "L1": "Verified first-order simultaneous amplitude + detuning robust R_x(pi/2) pulse with T < 5.0 pi.",
+    "L2": "Verified second-order simultaneous amplitude + detuning robust (including cross-term) R_x(pi/2) pulse with T <= 12.0 pi.",
+    "L3": "Shorten second-order dual-robust R_x(pi/2) pulse below T <= 8.0 pi with <= 24 segments and smooth envelope variant.",
+    "L4": "Certified global minimum-time lower bound matching the achieved waveform within 5% across arbitrary R_x(theta)."
+  },
+  "budget": {
+    "class": "S",
+    "ram_gib": 2,
+    "wall_minutes": 60,
+    "colab": false
+  },
+  "hardware": "none",
+  "notes_for_solver": "Use exact block-upper-triangular augmented generator matrices (or dual-number matrix exponentials) to compute all first- and second-order Frechet derivatives to machine precision without finite-difference error.",
+  "related": [
+    "OM-900001"
+  ],
+  "legacy_results": [],
+  "refs": [
+    {
+      "text": "Low, Yoder & Chuang, Optimal arbitrarily accurate composite pulse sequences, Phys. Rev. A 89, 022341 (2014), arXiv:1307.2211",
+      "url": "https://arxiv.org/abs/1307.2211"
+    },
+    {
+      "text": "Khaneja, Reiss, Kehlet, Schulte-Herbruggen & Glaser, Optimal control of coupled spin dynamics: design of NMR pulse sequences by gradient ascent algorithms, J. Magn. Reson. 172, 296-305 (2005)",
+      "url": "https://doi.org/10.1016/j.jmr.2004.11.004"
+    },
+    {
+      "text": "Brown, Harrow & Chuang, Arbitrarily accurate composite pulse sequences, Phys. Rev. A 70, 052318 (2004), arXiv:quant-ph/0407022",
+      "url": "https://arxiv.org/abs/quant-ph/0407022"
+    }
+  ]
+}
